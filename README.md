@@ -50,8 +50,7 @@ Testing — loads the best checkpoint, runs it over test_episodes_release.csv, a
 
  Key hyperparameters (in the notebook's Training
 # Hyperparameters:
-
-python
+python v3.x
 N_EPOCHS       = 30
 EPISODES_TRAIN = 75
 EPISODES_VAL   = 30
@@ -61,5 +60,6 @@ WEIGHT_DECAY   = 2e-4
 WARMUP_EPOCHS  = 2
 EARLY_STOP_PATIENCE = 7
 
-#Results
+# Results
+
 Training accuracy climbs steadily (89.7% → 97.8%) while validation accuracy fluctuates between ~91–95%, peaking at 95.07% at epoch 3 — a clear sign the fine-tuned encoder overfits the training episodes well before training accuracy saturates. Early stopping triggers at epoch 10, and the epoch-3 checkpoint (not the final one) is used for evaluation and submission.
