@@ -16,9 +16,15 @@ The approach is a Prototypical Network (Snell et al., 2017) built on top of CLIP
 ├── episode_sampler.py    # EpisodeSampler: samples n-way/n-shot/n-query episodes
 
 ├── main_CLIP.ipynb        # Full pipeline: data, encoder, training, evaluation
+
 ├── data/
+
 │   ├── train.csv
+
 │   ├── images/
+
 │   └── test_episodes_release.csv
+
+
 ├── best_model.pth         # Saved checkpoint (best validation accuracy)
 └── submission.csv         # Predictions for the Kaggle test episodes
