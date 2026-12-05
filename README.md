@@ -38,3 +38,28 @@ Episodes: 5 classes, 5 support images + 5 query images per class.
 
 Test set (test_episodes_release.csv): 20 fixed episodes, 500 query predictions total.
 
+# Usage
+
+Open main_CLIP.ipynb and run top to bottom:
+
+Data Preprocessing — loads train.csv, inspects class balance, sets up CLIP-style transforms.
+Encoder setup — builds the CLIP-based encoder with UNFREEZE_LAST_N_BLOCKS = 4 and EMBED_DROPOUT = 0.1.
+Dataset split — splits classes 200 / 50 for training / validation.
+Training — trains with early stopping on validation accuracy; saves the best checkpoint to best_model.pth.
+Testing — loads the best checkpoint, runs it over test_episodes_release.csv, and writes submission.csv.
+
+ Key hyperparameters (in the notebook's Training
+# Hyperparameters:
+
+python
+N_EPOCHS       = 30
+EPISODES_TRAIN = 75
+EPISODES_VAL   = 30
+BACKBONE_LR    = 1e-5
+HEAD_LR        = 1e-4
+WEIGHT_DECAY   = 2e-4
+WARMUP_EPOCHS  = 2
+EARLY_STOP_PATIENCE = 7
+
+#Results
+Training accuracy climbs steadily (89.7% → 97.8%) while validation accuracy fluctuates between ~91–95%, peaking at 95.07% at epoch 3 — a clear sign the fine-tuned encoder overfits the training episodes well before training accuracy saturates. Early stopping triggers at epoch 10, and the epoch-3 checkpoint (not the final one) is used for evaluation and submission.
