@@ -10,9 +10,11 @@
 The approach is a Prototypical Network (Snell et al., 2017) built on top of CLIP's ViT-B/32 visual encoder (Radford et al., 2021). Rather than using CLIP purely as a frozen feature extractor, the last 4 of its 12 transformer blocks — plus the final layer norm and image projection — are partially fine-tuned (19.0% of parameters, 28.7M / 151.3M), with several regularizers added to limit overfitting on so little per-class data.
 
 # Repository structure
-.
+
 ├── dataset.py            # FewShotImageDataset: loads images + labels from a CSV
+
 ├── episode_sampler.py    # EpisodeSampler: samples n-way/n-shot/n-query episodes
+
 ├── main_CLIP.ipynb        # Full pipeline: data, encoder, training, evaluation
 ├── data/
 │   ├── train.csv
