@@ -3,3 +3,8 @@
 # Few-Shot Image Classification with CLIP
 
  Fine-tuning the last transformer blocks of a CLIP encoder inside a Prototypical Network for 5-way 5-shot image classification.
+
+ # Overview
+ Standard classifiers need hundreds of labeled images per class and don't generalize to classes they never saw during training. This project tackles # few-shot classification instead: given only 5 labeled support images per class (5-way, 5-shot, 5-query episodes), classify new query images into one of the 5 classes.
+
+The approach is a Prototypical Network (Snell et al., 2017) built on top of CLIP's ViT-B/32 visual encoder (Radford et al., 2021). Rather than using CLIP purely as a frozen feature extractor, the last 4 of its 12 transformer blocks — plus the final layer norm and image projection — are partially fine-tuned (19.0% of parameters, 28.7M / 151.3M), with several regularizers added to limit overfitting on so little per-class data.
