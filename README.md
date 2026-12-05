@@ -30,6 +30,7 @@ The approach is a Prototypical Network (Snell et al., 2017) built on top of CLIP
 └── submission.csv         # Predictions for my Kaggle test episodes
 
 # Dataset
+
 5,000 images across 250 classes (20 images per class).
 
 Classes split into 200 (training) and 50 (validation), with no class overlap.
@@ -49,15 +50,25 @@ Training — trains with early stopping on validation accuracy; saves the best c
 Testing — loads the best checkpoint, runs it over test_episodes_release.csv, and writes submission.csv.
 
  Key hyperparameters (in the notebook's Training
+ 
 # Hyperparameters:
+
 python v3.x
+
 N_EPOCHS       = 30
+
 EPISODES_TRAIN = 75
+
 EPISODES_VAL   = 30
+
 BACKBONE_LR    = 1e-5
+
 HEAD_LR        = 1e-4
+
 WEIGHT_DECAY   = 2e-4
+
 WARMUP_EPOCHS  = 2
+
 EARLY_STOP_PATIENCE = 7
 
 # Results
