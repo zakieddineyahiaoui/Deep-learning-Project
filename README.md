@@ -19,11 +19,11 @@ The approach is a Prototypical Network (Snell et al., 2017) built on top of CLIP
 
 ├── data/
 
-│   ├── train.csv
+├── train.csv
 
-│   ├── images/
+├── images/
 
-│   └── test_episodes_release.csv
+├── test_episodes_release.csv
 
 
 ├── best_model.pth         # Saved checkpoint (best validation accuracy)
