@@ -25,6 +25,13 @@ The approach is a Prototypical Network (Snell et al., 2017) built on top of CLIP
 
 ├── test_episodes_release.csv
 
+# Dataset
+5,000 images across 250 classes (20 images per class).
 
+Classes split into 200 (training) and 50 (validation), with no class overlap.
+
+Episodes: 5 classes, 5 support images + 5 query images per class.
+
+Test set (test_episodes_release.csv): 20 fixed episodes, 500 query predictions total.
 ├── best_model.pth         # Saved checkpoint (best validation accuracy)
 └── submission.csv         # Predictions for the Kaggle test episodes
